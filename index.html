@@ -22,7 +22,7 @@
         <div class="logo-dot"></div>
         Video<em>Forge</em> <span style="font-size:12px;color:var(--txt-dim);font-weight:600;margin-left:4px">PRO</span>
       </div>
-      <div class="badge">STUDIO v2.1</div>
+      <div class="badge">STUDIO v3.0</div>
     </div>
 
     <div class="hub-nav-tabs">
@@ -83,9 +83,11 @@
         </button>
         <div class="theme-dropdown" id="themeDropdown"></div>
       </div>
-      <button class="tbb pri" onclick="App.openExportModal()">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-        Export Video
+      <button class="tbb pri pill-cta" onclick="App.openExportModal()">
+        <span>Export Video</span>
+        <span class="cta-icon-circle">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
       </button>
       <button class="tbb" id="navBtnSaveHub" title="Save current project to Hub" style="background:rgba(232,255,71,.1);color:var(--acc);border:1px solid rgba(232,255,71,.25)">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -303,7 +305,9 @@
 
           <!-- Video Stage (Rendered Frame Canvas) -->
           <div class="stage-container" id="stageContainer">
-            <canvas id="mainCanvas"></canvas>
+            <div class="stage-bezel-shell">
+              <canvas id="mainCanvas"></canvas>
+            </div>
             <video id="sourceVideo" playsinline webkit-playsinline></video>
             
             <div class="subtitle-badge" id="subOvBadge" style="display:none">
