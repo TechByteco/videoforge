@@ -10,6 +10,7 @@ import { AudioStudio } from './audio.js';
 import { ExportEngine } from './export.js';
 import { Hub } from './hub.js';
 import { Storage } from './storage.js';
+import { Spatial3D } from './spatial3d.js';
 
 export const App = {
   historyStack: [],
@@ -33,6 +34,7 @@ export const App = {
     this.renderSFXList();
     // Defer color wheels until DOM is ready
     requestAnimationFrame(() => this.initColorWheels());
+    Spatial3D.init();
     this.toast('⚡ VideoForge Pro Ready');
     // Init Hub after app is ready
     Hub.init(this).catch(err => console.warn('Hub init error:', err));
@@ -1249,6 +1251,7 @@ export const App = {
     document.documentElement.dataset.theme = t.id;
     try { localStorage.setItem('vf_theme', t.id); } catch(e) {}
     this.renderThemeMenu();
+    Spatial3D.syncThemeColors();
     const dd = document.getElementById('themeDropdown');
     if (dd) dd.classList.remove('open');
     this.toast(`🎨 Theme: ${t.name}`);

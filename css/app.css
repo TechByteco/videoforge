@@ -1209,6 +1209,55 @@ select:focus-visible {
   transform: scale(0.96);
 }
 
+/* ===== INTERACTIVE 3D WEBGL HERO & SPATIAL TILT ===== */
+.hub-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+}
+
+#hub3dCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hub-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acc);
+  background: rgba(232, 255, 71, 0.1);
+  border: 1px solid rgba(232, 255, 71, 0.28);
+  margin-bottom: 12px;
+}
+
+.hub-proj-card,
+.hub-gallery-card,
+.upload-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.28s var(--spring), border-color 0.22s var(--spring), box-shadow 0.28s var(--spring);
+}
+
 * {
   margin: 0;
   padding: 0;
