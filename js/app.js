@@ -10,7 +10,7 @@ import { AudioStudio } from './audio.js';
 import { ExportEngine } from './export.js';
 import { Hub } from './hub.js';
 import { Storage } from './storage.js';
-import { Spatial3D } from './spatial3d.js';
+import { Spatial3D } from './spatial3d.js?v=3.2';
 
 export const App = {
   historyStack: [],
